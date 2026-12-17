@@ -9,6 +9,50 @@ import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 
+// ---------------------------------------------------------------- audio
+const BASE = import.meta.env.BASE_URL;
+const bgm = new Audio(BASE + "bgm.mp3");
+bgm.loop = true;
+bgm.volume = 0;
+
+let bgmStarted = false;
+let bgmMuted = false;
+let fadeTick = null;
+
+function fadeIn(target = 0.72, dur = 3500) {
+  if (fadeTick) clearInterval(fadeTick);
+  const step = target / (dur / 50);
+  fadeTick = setInterval(() => {
+    bgm.volume = Math.min(target, bgm.volume + step);
+    if (bgm.volume >= target) clearInterval(fadeTick);
+  }, 50);
+}
+
+function fadeOut(target = 0, dur = 800) {
+  if (fadeTick) clearInterval(fadeTick);
+  const start = bgm.volume;
+  const step = start / (dur / 50);
+  fadeTick = setInterval(() => {
+    bgm.volume = Math.max(target, bgm.volume - step);
+    if (bgm.volume <= target) {
+      clearInterval(fadeTick);
+      if (target === 0) bgm.pause();
+    }
+  }, 50);
+}
+
+function startBgm() {
+  if (bgmStarted) return;
+  bgmStarted = true;
+  bgm.play().then(() => fadeIn()).catch(() => {});
+}
+
+// Try autoplay immediately; browsers usually allow it after first interaction
+bgm.play().then(() => { bgmStarted = true; fadeIn(); }).catch(() => {});
+// Fallback: start on first user interaction
+document.addEventListener("pointerdown", startBgm, { once: true });
+document.addEventListener("keydown",     startBgm, { once: true });
+
 import { LANGUAGES } from "./rose/data/languages";
 import { createLanguageTextAtlas } from "./rose/graphics/textAtlas";
 import { buildRoseGeometryBuffers, PART_PETAL } from "./rose/graphics/roseGeometry";
@@ -291,6 +335,7 @@ async function init() {
     fs: document.getElementById("fs"),
     overview: document.getElementById("overview"),
     letter: document.getElementById("letter"),
+    mute: document.getElementById("mute"),
     explore: document.getElementById("explore"),
     q: document.getElementById("q"),
     results: document.getElementById("results"),
@@ -392,6 +437,20 @@ async function init() {
   ui.skip.addEventListener("click", enterExplore);
   ui.replay.addEventListener("click", replay);
   ui.overview.addEventListener("click", overview);
+  ui.mute.addEventListener("click", () => {
+    startBgm(); // in case autoplay was blocked
+    bgmMuted = !bgmMuted;
+    if (bgmMuted) {
+      fadeOut(0, 600);
+      ui.mute.textContent = "♪ muted";
+      ui.mute.classList.add("muted");
+    } else {
+      bgm.play().catch(() => {});
+      fadeIn(0.72, 1200);
+      ui.mute.textContent = "♪ music";
+      ui.mute.classList.remove("muted");
+    }
+  });
   ui.letter.addEventListener("click", () => {
     const isShowing = document.body.classList.contains("show-letter");
     if (isShowing) {

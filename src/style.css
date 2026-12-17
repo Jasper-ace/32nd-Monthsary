@@ -295,6 +295,7 @@ body.render .explore { display: none !important; }
 body.exploring #skip { display: none; }
 body.exploring #overview { display: inline-block; }
 body.exploring #letter { display: inline-block; }
+#mute.muted { color: var(--dim); border-color: rgba(255,255,255,0.08); }
 
 /* ================================================================
    LOVE LETTER — fancy reveal
