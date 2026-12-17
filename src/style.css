@@ -345,11 +345,12 @@ body.exploring #letter { display: inline-block; }
 }
 
 /* ---- keyframes ---- */
-@keyframes veil-in   { to { opacity: 1; } }
-@keyframes veil-out  { to { opacity: 0; } }
+@keyframes veil-in   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes veil-out  { from { opacity: 1; } to { opacity: 0; } }
 @keyframes halo-in   { 0% { opacity: 0; transform: translateX(-50%) scale(0.7); }
                        100% { opacity: 1; transform: translateX(-50%) scale(1); } }
-@keyframes halo-out  { to { opacity: 0; transform: translateX(-50%) scale(0.7); } }
+@keyframes halo-out  { from { opacity: 1; transform: translateX(-50%) scale(1); }
+                       to   { opacity: 0; transform: translateX(-50%) scale(0.7); } }
 
 @keyframes line-in {
   0%   { opacity: 0; transform: translateY(20px); filter: blur(7px); }
@@ -357,8 +358,8 @@ body.exploring #letter { display: inline-block; }
   100% { opacity: 1; transform: translateY(0);    filter: blur(0px); }
 }
 @keyframes line-out {
-  0%   { opacity: 1; transform: translateY(0);    filter: blur(0px); }
-  100% { opacity: 0; transform: translateY(14px); filter: blur(5px); }
+  from { opacity: 1; transform: translateY(0);    filter: blur(0px); }
+  to   { opacity: 0; transform: translateY(14px); filter: blur(5px); }
 }
 
 /* shimmer sweep across the text once it has settled */
@@ -392,16 +393,19 @@ body.show-letter .quote-line:nth-child(2) {
 
 /* ---- hide state ---- */
 body.hide-letter .letter-veil {
-  animation: veil-out 0.5s ease forwards;
+  animation: veil-out 0.55s ease forwards;
+  opacity: 1; /* start from visible */
 }
 body.hide-letter .letter-halo {
-  animation: halo-out 0.45s ease-in forwards;
+  animation: halo-out 0.5s ease-in forwards;
+  opacity: 1;
 }
 body.hide-letter .quote-line {
-  animation: line-out 0.4s ease-in forwards;
+  animation: line-out 0.42s ease-in forwards;
+  opacity: 1;
 }
 body.hide-letter .quote-line:nth-child(2) { animation-delay: 0.06s; }
-body.hide-letter .quote-line:nth-child(1) { animation-delay: 0.12s; }
+body.hide-letter .quote-line:nth-child(1) { animation-delay: 0.14s; }
 
 /* ---- letter button active state ---- */
 body.show-letter #letter {
