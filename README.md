@@ -1,12 +1,12 @@
-# 🌹 Rose of 117 Languages
+﻿# 🌹 Rose of 117 Languages
 
 **22,186 ways to say "I love you". One rose. Pure code.**
 
-A 3D rose where every petal, leaf and stem is made of text: "I love you" written 22,186 times in 117 languages, from Tamil and Hindi to Korean, Arabic and French. The words fly in from every direction, pack into a glowing bud, grow a stem, and bloom. Then the camera dives into the petals to read individual languages up close.
+A 3D rose where every petal, leaf and stem is made of text: "I love you" written 22,186 times in 117 languages, from Tagalog and Ilocano to Korean, Arabic and French. The words fly in from every direction, pack into a glowing bud, grow a stem, and bloom. Then the camera dives into the petals to read individual languages up close.
 
 ![Rose of 117 Languages](docs/preview.jpg)
 
-> *Love has no language, yet every language knows how to express it.*
+> *Happy 32nd Monthsary, my baby. Thirty-two months, countless memories, and a thousand reasons to love you. If I could live a thousand lifetimes, I would still choose you in every single one. ❤️*
 
 ---
 
@@ -17,7 +17,7 @@ A 3D rose where every petal, leaf and stem is made of text: "I love you" written
 | **bud** | Thousands of phrases stream in from space and pack into a hot-pink bud |
 | **stem** | A green stem, sepals and veined leaves grow word by word |
 | **bloom** | The petals unfurl from outer to inner, then the camera glides across the petal text |
-| **read** | The camera zooms onto real words on the petals: Tamil, Hindi, Korean, Arabic, French |
+| **read** | The camera zooms onto real words on the petals: English, Tagalog, Ilocano, Cebuano, French |
 | **love** | Pull back to the full rose, then the quote fades in |
 | **explore** | Your turn: orbit, zoom and search any language |
 
@@ -35,7 +35,6 @@ The page is laid out as a 9:16 reel (720×1280) with live counters, phase chips,
 You need [Node.js](https://nodejs.org) 18 or newer and an internet connection (for the fonts).
 
 ```bash
-git clone https://github.com/RohitN22595/rose-of-117-languages.git
 cd rose-of-117-languages
 npm install
 npm run dev
@@ -50,7 +49,7 @@ After the intro plays (or when you hit **skip intro**), the rose is yours to exp
 | Do this | To |
 | --- | --- |
 | **Drag** / **scroll** | rotate around the rose / zoom in and out |
-| Type in **search** (or just start typing) | find any of the 117 languages by name *or* by the phrase itself (`tamil`, `사랑해`, `je t'aime`) |
+| Type in **search** (or just start typing) | find any of the 117 languages by name *or* by the phrase itself (`tagalog`, `ay-ayaten ka`, `je t'aime`) |
 | **Enter** / click a result | fly the camera to a real word of that language on the petals |
 | **Esc** / **overview** | fly back out to the whole rose |
 | **Space** / **replay** | play the intro again |
@@ -90,18 +89,6 @@ render.mjs            frame-by-frame MP4 / PNG exporter
 ```
 
 ---
-
-## 👋 About us
-
-**CodeSmash** is a creative-coding project by **Rohit**: turning code into things you want to watch, share and rebuild yourself. We make visual experiments with Three.js, shaders and the web, then open-source them so anyone can learn from them and remix them.
-
-If you make something with this, tag us on Instagram [@codesmash.rohit](https://www.instagram.com/codesmash.rohit/). We'd love to see it.
-
-- Instagram: [@codesmash.rohit](https://www.instagram.com/codesmash.rohit/)
-- Website: [codesmash.in](https://codesmash.in)
-- GitHub: [@RohitN22595](https://github.com/RohitN22595)
-
-Made with ❤️ by **Rohit · CodeSmash**
 
 ## 📄 License
 

@@ -60,7 +60,7 @@ export const LANGUAGES: LanguageEntry[] = [
   { id: 47, name: 'Vietnamese', phrase: 'Anh yêu em', fontFamily: SANS },
   { id: 48, name: 'Indonesian', phrase: 'Aku cinta kamu', fontFamily: SANS },
   { id: 49, name: 'Malay', phrase: 'Saya cintakan awak', fontFamily: SANS },
-  { id: 50, name: 'Filipino', phrase: 'Mahal kita', fontFamily: SANS },
+  { id: 50, name: 'Tagalog', phrase: 'Mahal kita', fontFamily: SANS },
   { id: 51, name: 'Sundanese', phrase: 'Abdi bogoh ka anjeun', fontFamily: SANS },
   { id: 52, name: 'Cebuano', phrase: 'Gihigugma tika', fontFamily: SANS },
   { id: 53, name: 'Swahili', phrase: 'Nakupenda', fontFamily: SERIF },
@@ -129,5 +129,5 @@ export const LANGUAGES: LanguageEntry[] = [
   { id: 114, name: 'Luganda', phrase: 'Nkwagala', fontFamily: SANS },
   { id: 115, name: 'Chichewa', phrase: 'Ndikukonda', fontFamily: SANS },
   { id: 116, name: 'Lingala', phrase: 'Nalingi yo', fontFamily: SANS },
-  { id: 117, name: 'Fijian', phrase: 'Au domoni iko', fontFamily: SANS },
+  { id: 117, name: 'Ilocano', phrase: 'Ay-ayaten ka', fontFamily: SANS },
 ];
