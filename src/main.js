@@ -31,7 +31,7 @@ function fadeIn(target = 0.72, dur = 3500) {
 function fadeOut(target = 0, dur = 800) {
   if (fadeTick) clearInterval(fadeTick);
   const start = bgm.volume;
-  const step = start / (dur / 50);
+  const step = (start - target) / (dur / 50);
   fadeTick = setInterval(() => {
     bgm.volume = Math.max(target, bgm.volume - step);
     if (bgm.volume <= target) {
@@ -44,14 +44,28 @@ function fadeOut(target = 0, dur = 800) {
 function startBgm() {
   if (bgmStarted) return;
   bgmStarted = true;
+  bgm.currentTime = 0;
+  bgm.volume = 0;
   bgm.play().then(() => fadeIn()).catch(() => {});
 }
 
-// Try autoplay immediately; browsers usually allow it after first interaction
-bgm.play().then(() => { bgmStarted = true; fadeIn(); }).catch(() => {});
-// Fallback: start on first user interaction
-document.addEventListener("pointerdown", startBgm, { once: true });
-document.addEventListener("keydown",     startBgm, { once: true });
+// ---- splash overlay: guarantees a user gesture on every page load ----
+const splash = document.createElement("div");
+splash.id = "splash";
+splash.innerHTML = `
+  <div class="splash-inner">
+    <div class="splash-rose">🌹</div>
+    <div class="splash-title">32nd Monthsary</div>
+    <button class="splash-btn">tap to begin ❤️</button>
+  </div>`;
+document.body.appendChild(splash);
+
+function dismissSplash() {
+  startBgm();
+  splash.classList.add("splash-out");
+  splash.addEventListener("animationend", () => splash.remove(), { once: true });
+}
+splash.addEventListener("click", dismissSplash);
 
 import { LANGUAGES } from "./rose/data/languages";
 import { createLanguageTextAtlas } from "./rose/graphics/textAtlas";
