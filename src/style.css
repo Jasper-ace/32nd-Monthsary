@@ -239,14 +239,32 @@ body.full .hint { font-size: clamp(8px, 0.95vw, 11px); }
   }
 
   body.full .controls {
-    top: clamp(14px, 2.5vh, 26px);
-    right: 10px;
+    top: auto;
+    bottom: 52px;
+    right: 50%;
+    transform: translateX(50%);
     max-width: calc(100vw - 20px);
-    gap: 5px;
+    gap: 4px;
+    justify-content: center;
+    flex-wrap: nowrap;
   }
-  body.full .controls button { font-size: 10px; padding: 6px 9px; }
-  body.full .explore { width: calc(100vw - 28px); }
-  body.full .search input { font-size: 12px; }
+  body.full .controls button {
+    font-size: 9px;
+    padding: 6px 8px;
+    white-space: nowrap;
+  }
+
+  /* push stats up so they don't overlap the controls */
+  body.full .stats { bottom: 110px; }
+  body.full .track { bottom: 36px; right: 60px; left: 14px; }
+  body.full .timer { bottom: 30px; right: 14px; }
+
+  /* search bar full width at top */
+  body.full .explore {
+    top: 14px;
+    left: 10px;
+    width: calc(100vw - 20px);
+  }
 }
 
 /* ================================================================
@@ -441,6 +459,9 @@ body:not(.full) .explore { top: 66px; }
 .results button.act, .results button:hover { background: rgba(255, 79, 134, 0.2); border-color: rgba(255, 79, 134, 0.6); }
 .results .none { font-size: 12px; color: var(--dim); padding: 10px 14px; }
 .hint { margin-top: 10px; font-size: 10.5px; color: var(--dim); letter-spacing: 0.3px; }
+
+body.show-letter .stats { opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+body:not(.show-letter) .stats { transition: opacity 0.4s ease; }
 
 body.full .chips { left: 50%; top: clamp(14px, 2.5vh, 26px); transform: translateX(-50%); right: auto; }
 body.exploring .chips { display: none; }
