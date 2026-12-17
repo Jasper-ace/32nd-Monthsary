@@ -160,9 +160,9 @@ body.full .spot-mean { font-size: clamp(9px, 1vw, 12px); }
 body.full .quote {
   left: clamp(16px, 5vw, 60px);
   right: clamp(16px, 5vw, 60px);
-  bottom: clamp(80px, 12vh, 120px);
-  font-size: clamp(14px, 2.2vw, 26px);
-  line-height: 1.5;
+  bottom: clamp(100px, 16vh, 160px);
+  font-size: clamp(13px, 1.9vw, 24px);
+  line-height: 1.65;
   padding: 0;
 }
 
@@ -226,9 +226,9 @@ body.full .hint { font-size: clamp(8px, 0.95vw, 11px); }
 
   body.full .quote {
     left: 12px; right: 12px;
-    bottom: clamp(60px, 10vh, 90px);
-    font-size: clamp(12px, 3.8vw, 16px);
-    line-height: 1.55;
+    bottom: clamp(80px, 14vh, 110px);
+    font-size: clamp(12px, 3.5vw, 15px);
+    line-height: 1.6;
   }
 
   body.full .controls button { font-size: 10px; padding: 6px 10px; }
@@ -254,9 +254,9 @@ body.full .hint { font-size: clamp(8px, 0.95vw, 11px); }
   body.full .spot-mean { display: none; }
 
   body.full .quote {
-    font-size: clamp(11px, 2.4vh, 15px);
-    bottom: clamp(40px, 8vh, 70px);
-    line-height: 1.4;
+    font-size: clamp(10px, 2.2vh, 14px);
+    bottom: clamp(50px, 10vh, 80px);
+    line-height: 1.45;
   }
 
   body.full .controls { top: 10px; }
