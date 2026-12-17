@@ -55,7 +55,6 @@ splash.id = "splash";
 splash.innerHTML = `
   <div class="splash-inner">
     <div class="splash-rose">🌹</div>
-    <div class="splash-title">32nd Monthsary</div>
     <button class="splash-btn">tap to begin ❤️</button>
   </div>`;
 document.body.appendChild(splash);
