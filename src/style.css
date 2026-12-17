@@ -187,6 +187,9 @@ body.full .controls {
   top: clamp(14px, 2.5vh, 26px);
   right: clamp(14px, 2.5vw, 28px);
   gap: clamp(5px, 0.8vw, 10px);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: min(420px, calc(100vw - 28px));
 }
 body.full .controls button {
   font-size: clamp(10px, 1.2vw, 13px);
@@ -235,7 +238,13 @@ body.full .hint { font-size: clamp(8px, 0.95vw, 11px); }
     line-height: 1.6;
   }
 
-  body.full .controls button { font-size: 10px; padding: 6px 10px; }
+  body.full .controls {
+    top: clamp(14px, 2.5vh, 26px);
+    right: 10px;
+    max-width: calc(100vw - 20px);
+    gap: 5px;
+  }
+  body.full .controls button { font-size: 10px; padding: 6px 9px; }
   body.full .explore { width: calc(100vw - 28px); }
   body.full .search input { font-size: 12px; }
 }
