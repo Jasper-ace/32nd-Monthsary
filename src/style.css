@@ -363,6 +363,8 @@ body.exploring #letter { display: inline-block; }
 /* ---- show state ---- */
 body.show-letter .letter-veil {
   animation: veil-in 0.6s ease forwards;
+  pointer-events: auto;
+  cursor: pointer;
 }
 body.show-letter .letter-halo {
   animation: halo-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;

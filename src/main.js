@@ -479,19 +479,31 @@ async function init() {
   ui.letter.addEventListener("click", () => {
     const isShowing = document.body.classList.contains("show-letter");
     if (isShowing) {
-      document.body.classList.add("hide-letter");
-      document.body.classList.remove("show-letter");
-      ui.letter.textContent = "❤ letter";
-      // wait for the slowest (first) line's out-animation to finish
-      const firstLine = document.querySelector(".quote-line:last-child");
-      firstLine.addEventListener("animationend", () => {
-        document.body.classList.remove("hide-letter");
-      }, { once: true });
+      hideLetter();
     } else {
-      document.body.classList.remove("hide-letter");
-      document.body.classList.add("show-letter");
-      ui.letter.textContent = "✕ letter";
+      showLetter();
     }
+  });
+
+  function showLetter() {
+    document.body.classList.remove("hide-letter");
+    document.body.classList.add("show-letter");
+    ui.letter.textContent = "✕ letter";
+  }
+
+  function hideLetter() {
+    document.body.classList.add("hide-letter");
+    document.body.classList.remove("show-letter");
+    ui.letter.textContent = "❤ letter";
+    const firstLine = document.querySelector(".quote-line:last-child");
+    firstLine.addEventListener("animationend", () => {
+      document.body.classList.remove("hide-letter");
+    }, { once: true });
+  }
+
+  // tap anywhere on the veil to dismiss
+  document.getElementById("letterVeil").addEventListener("click", () => {
+    if (document.body.classList.contains("show-letter")) hideLetter();
   });
   ui.fs.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
   window.addEventListener("keydown", (e) => {
