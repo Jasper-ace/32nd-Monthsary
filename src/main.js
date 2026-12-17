@@ -303,10 +303,9 @@ async function init() {
     camera.lookAt(lookAt);
 
     composer.render();
-    // trigger the fancy letter reveal at 31s (same effect as clicking ❤ letter)
+    // trigger the fancy letter reveal at 31s
     if (t >= 31.0 && !document.body.classList.contains("show-letter") && !document.body.classList.contains("hide-letter")) {
-      document.body.classList.add("show-letter");
-      document.getElementById("letter").textContent = "✕ letter";
+      showLetter();
     }
     updateUI(t, snap, DURATION, { spot: spotInfo, quote: 0 });
   }
