@@ -319,6 +319,7 @@ async function init() {
     controls.enabled = false;
     document.body.classList.remove("exploring");
     document.body.classList.remove("show-letter");
+    document.body.classList.remove("hide-letter");
     ui.letter.textContent = "❤ letter";
     start = performance.now();
     lastT = null;
@@ -392,9 +393,21 @@ async function init() {
   ui.replay.addEventListener("click", replay);
   ui.overview.addEventListener("click", overview);
   ui.letter.addEventListener("click", () => {
-    document.body.classList.toggle("show-letter");
-    const on = document.body.classList.contains("show-letter");
-    ui.letter.textContent = on ? "✕ letter" : "❤ letter";
+    const isShowing = document.body.classList.contains("show-letter");
+    if (isShowing) {
+      document.body.classList.add("hide-letter");
+      document.body.classList.remove("show-letter");
+      ui.letter.textContent = "❤ letter";
+      // wait for the slowest (first) line's out-animation to finish
+      const firstLine = document.querySelector(".quote-line:last-child");
+      firstLine.addEventListener("animationend", () => {
+        document.body.classList.remove("hide-letter");
+      }, { once: true });
+    } else {
+      document.body.classList.remove("hide-letter");
+      document.body.classList.add("show-letter");
+      ui.letter.textContent = "✕ letter";
+    }
   });
   ui.fs.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
   window.addEventListener("keydown", (e) => {

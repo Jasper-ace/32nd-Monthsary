@@ -165,6 +165,10 @@ body.full .quote {
   line-height: 1.65;
   padding: 0;
 }
+body.full .letter-halo {
+  bottom: clamp(80px, 14vh, 148px);
+  width: clamp(260px, 68vw, 680px);
+}
 
 /* --- progress bar + timer --- */
 body.full .track {
@@ -292,15 +296,119 @@ body.exploring #skip { display: none; }
 body.exploring #overview { display: inline-block; }
 body.exploring #letter { display: inline-block; }
 
-/* love-letter toggle in explore mode */
+/* ================================================================
+   LOVE LETTER — fancy reveal
+   ================================================================ */
+
+/* --- vignette overlay that dims the rose behind the letter --- */
+.letter-veil {
+  position: absolute; inset: 0; z-index: 8; pointer-events: none;
+  background: radial-gradient(ellipse 70% 55% at 50% 72%,
+    transparent 30%,
+    rgba(3, 1, 6, 0.55) 70%,
+    rgba(3, 1, 6, 0.82) 100%);
+  opacity: 0;
+  transition: opacity 0s;
+}
+
+/* --- pink bloom halo that sits behind the quote card --- */
+.letter-halo {
+  position: absolute; left: 50%; bottom: clamp(90px, 14vh, 148px);
+  transform: translateX(-50%);
+  width: clamp(280px, 70vw, 680px); height: clamp(80px, 18vh, 180px);
+  z-index: 9; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(ellipse at center,
+    rgba(255, 79, 134, 0.38) 0%,
+    rgba(255, 100, 160, 0.14) 45%,
+    transparent 72%);
+  filter: blur(28px);
+  opacity: 0;
+  transition: opacity 0s;
+}
+
+/* --- quote card wrapper for the fancy reveal --- */
+.quote {
+  position: absolute; left: 0; right: 0; bottom: 108px; text-align: center;
+  font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 25px; line-height: 1.4;
+  color: #fbeef2; opacity: 0;
+  padding: 0 28px; z-index: 10;
+  /* each <span> line inside will animate individually */
+}
+
+/* individual line spans injected by JS */
+.quote-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(5px);
+  will-change: opacity, transform, filter;
+}
+
+/* ---- keyframes ---- */
+@keyframes veil-in   { to { opacity: 1; } }
+@keyframes veil-out  { to { opacity: 0; } }
+@keyframes halo-in   { 0% { opacity: 0; transform: translateX(-50%) scale(0.7); }
+                       100% { opacity: 1; transform: translateX(-50%) scale(1); } }
+@keyframes halo-out  { to { opacity: 0; transform: translateX(-50%) scale(0.7); } }
+
+@keyframes line-in {
+  0%   { opacity: 0; transform: translateY(20px); filter: blur(7px); }
+  55%  { filter: blur(0px); }
+  100% { opacity: 1; transform: translateY(0);    filter: blur(0px); }
+}
+@keyframes line-out {
+  0%   { opacity: 1; transform: translateY(0);    filter: blur(0px); }
+  100% { opacity: 0; transform: translateY(14px); filter: blur(5px); }
+}
+
+/* shimmer sweep across the text once it has settled */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ---- show state ---- */
+body.show-letter .letter-veil {
+  animation: veil-in 0.6s ease forwards;
+}
+body.show-letter .letter-halo {
+  animation: halo-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 body.show-letter .quote {
   opacity: 1 !important;
-  transform: translateY(0) !important;
 }
+body.show-letter .quote-line {
+  animation: line-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+body.show-letter .quote-line:nth-child(1) { animation-delay: 0.18s; }
+body.show-letter .quote-line:nth-child(2) { animation-delay: 0.42s; }
+/* shimmer runs once after lines have settled */
+body.show-letter .quote-line:nth-child(1) {
+  animation: line-in 0.8s 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+body.show-letter .quote-line:nth-child(2) {
+  animation: line-in 0.8s 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ---- hide state ---- */
+body.hide-letter .letter-veil {
+  animation: veil-out 0.5s ease forwards;
+}
+body.hide-letter .letter-halo {
+  animation: halo-out 0.45s ease-in forwards;
+}
+body.hide-letter .quote-line {
+  animation: line-out 0.4s ease-in forwards;
+}
+body.hide-letter .quote-line:nth-child(2) { animation-delay: 0.06s; }
+body.hide-letter .quote-line:nth-child(1) { animation-delay: 0.12s; }
+
+/* ---- letter button active state ---- */
 body.show-letter #letter {
-  background: rgba(255, 79, 134, 0.28);
-  border-color: rgba(255, 79, 134, 0.7);
+  background: rgba(255, 79, 134, 0.3);
+  border-color: rgba(255, 79, 134, 0.75);
   color: #fff;
+  box-shadow: 0 0 14px rgba(255, 79, 134, 0.35);
 }
 
 .explore { position: absolute; top: 22px; left: 26px; width: min(380px, calc(100% - 52px)); z-index: 6; opacity: 0; pointer-events: none; transition: opacity .6s; }
