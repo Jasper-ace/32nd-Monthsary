@@ -72,6 +72,7 @@ body.render #stage { transform: none !important; }
   position: absolute; left: 0; right: 0; bottom: 108px; text-align: center;
   font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 25px; line-height: 1.4;
   color: #fbeef2; opacity: 0; text-shadow: 0 0 22px rgba(255, 79, 134, 0.35);
+  padding: 0 28px;
 }
 
 .track { position: absolute; left: 30px; right: 90px; bottom: 22px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; }
@@ -105,13 +106,178 @@ body.render #stage { transform: none !important; }
 .log .n { color: var(--rose-soft); font-family: "Noto Sans", "JetBrains Mono", sans-serif; }
 .caret { display: inline-block; width: 7px; height: 14px; background: var(--ink); vertical-align: -2px; margin-left: 2px; }
 
-/* ---------- live page: fullscreen + explore ---------- */
-body.full #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; transform: none !important; }
-body.full .viewport { left: 0; top: 0; width: 100%; height: 100%; border-radius: 0; box-shadow: none; }
-body.full .caption, body.full .term { display: none; }
+/* ================================================================
+   FULL / EXPLORE MODE  — fills the entire browser window
+   ================================================================ */
+body.full #stage {
+  position: fixed; inset: 0;
+  width: 100vw; height: 100svh;
+  transform: none !important;
+}
+body.full .viewport {
+  left: 0; top: 0; width: 100%; height: 100%;
+  border-radius: 0; box-shadow: none;
+}
+body.full .caption,
+body.full .term { display: none; }
 
-body.render .controls, body.render .explore { display: none !important; }
+/* --- chips --- */
+body.full .chips {
+  left: 50%; top: clamp(14px, 2.5vh, 26px);
+  transform: translateX(-50%);
+  right: auto;
+  gap: clamp(4px, 0.8vw, 8px);
+}
+body.full .chips span {
+  font-size: clamp(9px, 1.3vw, 12px);
+  padding: clamp(4px, 0.6vh, 6px) clamp(8px, 1.2vw, 12px);
+}
 
+/* --- stats (bottom-left) --- */
+body.full .stats {
+  left: clamp(16px, 3vw, 36px);
+  bottom: clamp(28px, 5vh, 50px);
+  gap: clamp(14px, 2.5vw, 26px);
+}
+body.full .stat { font-size: clamp(14px, 2.2vw, 24px); }
+body.full .stat.big { font-size: clamp(22px, 3.5vw, 38px); letter-spacing: -0.5px; }
+body.full .stat small { font-size: clamp(8px, 1vw, 11px); margin-top: 4px; }
+
+/* --- spotlight card (bottom-right) --- */
+body.full .spot {
+  right: clamp(16px, 3vw, 30px);
+  bottom: clamp(28px, 5vh, 46px);
+  max-width: clamp(200px, 36vw, 380px);
+  padding: clamp(10px, 1.5vh, 16px) clamp(12px, 1.8vw, 20px);
+  border-radius: clamp(10px, 1.5vw, 18px);
+}
+body.full .spot-k  { font-size: clamp(8px, 1vw, 11px); }
+body.full .spot-lang { font-size: clamp(16px, 2.6vw, 28px); }
+body.full .spot-native { font-size: clamp(12px, 1.8vw, 19px); }
+body.full .spot-mean { font-size: clamp(9px, 1vw, 12px); }
+
+/* --- quote --- */
+body.full .quote {
+  left: clamp(16px, 5vw, 60px);
+  right: clamp(16px, 5vw, 60px);
+  bottom: clamp(80px, 12vh, 120px);
+  font-size: clamp(14px, 2.2vw, 26px);
+  line-height: 1.5;
+  padding: 0;
+}
+
+/* --- progress bar + timer --- */
+body.full .track {
+  left: clamp(16px, 3vw, 36px);
+  right: clamp(70px, 10vw, 100px);
+  bottom: clamp(10px, 1.8vh, 22px);
+}
+body.full .timer {
+  right: clamp(16px, 3vw, 36px);
+  bottom: clamp(6px, 1.2vh, 16px);
+  font-size: clamp(9px, 1.1vw, 12px);
+}
+
+/* --- controls (top-right) --- */
+body.full .controls {
+  top: clamp(14px, 2.5vh, 26px);
+  right: clamp(14px, 2.5vw, 28px);
+  gap: clamp(5px, 0.8vw, 10px);
+}
+body.full .controls button {
+  font-size: clamp(10px, 1.2vw, 13px);
+  padding: clamp(6px, 1vh, 10px) clamp(10px, 1.4vw, 14px);
+}
+
+/* --- search / explore (top-left) --- */
+body.full .explore {
+  top: clamp(14px, 2.5vh, 26px);
+  left: clamp(14px, 2.5vw, 28px);
+  width: min(clamp(240px, 38vw, 400px), calc(100% - 28px));
+}
+body.full.exploring .explore { top: clamp(14px, 2.5vh, 26px); }
+body.full .search input {
+  font-size: clamp(11px, 1.4vw, 14px);
+  padding: clamp(10px, 1.4vh, 14px) clamp(12px, 1.6vw, 16px) clamp(10px, 1.4vh, 14px) clamp(32px, 4vw, 42px);
+  border-radius: clamp(10px, 1.5vw, 16px);
+}
+body.full .search .ico { font-size: clamp(13px, 1.6vw, 18px); left: clamp(10px, 1.2vw, 16px); }
+body.full .results button { font-size: clamp(10px, 1.2vw, 13px); padding: clamp(8px, 1vh, 11px) clamp(10px, 1.4vw, 15px); }
+body.full .hint { font-size: clamp(8px, 0.95vw, 11px); }
+
+/* ================================================================
+   PORTRAIT PHONES  (≤ 480 px wide, full mode)
+   ================================================================ */
+@media (max-width: 480px) {
+  body.full .chips span { font-size: 9px; padding: 4px 8px; }
+
+  body.full .stats { left: 14px; bottom: 22px; gap: 12px; }
+  body.full .stat { font-size: 13px; }
+  body.full .stat.big { font-size: 20px; }
+  body.full .stat small { font-size: 8px; }
+
+  body.full .spot {
+    right: 12px; bottom: 20px;
+    max-width: calc(100vw - 130px);
+    padding: 9px 12px;
+  }
+  body.full .spot-lang { font-size: 15px; }
+  body.full .spot-native { font-size: 12px; }
+
+  body.full .quote {
+    left: 12px; right: 12px;
+    bottom: clamp(60px, 10vh, 90px);
+    font-size: clamp(12px, 3.8vw, 16px);
+    line-height: 1.55;
+  }
+
+  body.full .controls button { font-size: 10px; padding: 6px 10px; }
+  body.full .explore { width: calc(100vw - 28px); }
+  body.full .search input { font-size: 12px; }
+}
+
+/* ================================================================
+   LANDSCAPE PHONES  (short viewport, ≤ 500 px tall, full mode)
+   ================================================================ */
+@media (max-height: 500px) {
+  body.full .chips { top: 10px; }
+  body.full .chips span { font-size: 9px; padding: 3px 7px; }
+
+  body.full .stats { bottom: 14px; }
+  body.full .stat.big { font-size: 18px; }
+  body.full .stat small { display: none; }
+
+  body.full .spot { bottom: 12px; padding: 7px 10px; }
+  body.full .spot-k { display: none; }
+  body.full .spot-lang { font-size: 14px; }
+  body.full .spot-native { font-size: 12px; margin-top: 2px; }
+  body.full .spot-mean { display: none; }
+
+  body.full .quote {
+    font-size: clamp(11px, 2.4vh, 15px);
+    bottom: clamp(40px, 8vh, 70px);
+    line-height: 1.4;
+  }
+
+  body.full .controls { top: 10px; }
+  body.full .controls button { padding: 5px 9px; font-size: 10px; }
+  body.full .explore { top: 10px; }
+}
+
+/* ================================================================
+   REEL mode (no .full): scale the fixed 720×1280 stage to fit
+   ================================================================ */
+body:not(.full) #stage {
+  transform-origin: top center;
+}
+
+/* render mode */
+body.render .controls,
+body.render .explore { display: none !important; }
+
+/* ================================================================
+   Controls / explore shared styles (non-full inherits these too)
+   ================================================================ */
 .controls { position: absolute; top: 22px; right: 26px; display: flex; gap: 8px; z-index: 5; }
 .controls button, .explore button {
   font: inherit; cursor: pointer; color: #e9e1e6; font-size: 11.5px;
@@ -146,6 +312,6 @@ body:not(.full) .explore { top: 66px; }
 .results button.act, .results button:hover { background: rgba(255, 79, 134, 0.2); border-color: rgba(255, 79, 134, 0.6); }
 .results .none { font-size: 12px; color: var(--dim); padding: 10px 14px; }
 .hint { margin-top: 10px; font-size: 10.5px; color: var(--dim); letter-spacing: 0.3px; }
-body.full .chips { left: 26px; right: auto; top: 26px; }
+
+body.full .chips { left: 50%; top: clamp(14px, 2.5vh, 26px); transform: translateX(-50%); right: auto; }
 body.exploring .chips { display: none; }
-@media (max-width: 760px) { body.full .explore { top: 70px; } }
