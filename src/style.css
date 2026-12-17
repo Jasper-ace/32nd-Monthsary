@@ -336,12 +336,9 @@ body.exploring #letter { display: inline-block; }
   /* each <span> line inside will animate individually */
 }
 
-/* individual line spans injected by JS */
+/* individual line spans — visible by default; only animated during letter toggle */
 .quote-line {
   display: block;
-  opacity: 0;
-  transform: translateY(18px);
-  filter: blur(5px);
   will-change: opacity, transform, filter;
 }
 
@@ -363,12 +360,6 @@ body.exploring #letter { display: inline-block; }
   to   { opacity: 0; transform: translateY(14px); filter: blur(5px); }
 }
 
-/* shimmer sweep across the text once it has settled */
-@keyframes shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position: 200% center; }
-}
-
 /* ---- show state ---- */
 body.show-letter .letter-veil {
   animation: veil-in 0.6s ease forwards;
@@ -378,6 +369,7 @@ body.show-letter .letter-halo {
 }
 body.show-letter .quote {
   opacity: 1 !important;
+  transform: none !important;
 }
 body.show-letter .quote-line {
   animation: line-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
