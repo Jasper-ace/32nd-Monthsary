@@ -59,8 +59,14 @@ splash.innerHTML = `
   </div>`;
 document.body.appendChild(splash);
 
+// these are set by init() but need to be reachable by dismissSplash
+let started = false;
+let startTime = 0;
+
 function dismissSplash() {
   startBgm();
+  started = true;
+  startTime = performance.now();
   splash.classList.add("splash-out");
   splash.addEventListener("animationend", () => splash.remove(), { once: true });
 }
@@ -334,7 +340,6 @@ async function init() {
   controls.enabled = false;
 
   let mode = "intro"; // intro | explore
-  let start = performance.now();
   let quoteFade = 1;
   const settledSnap = evaluateTimeline(ROSE_END);
   let focus = null;        // spot currently focused in explore mode
@@ -379,7 +384,7 @@ async function init() {
     document.body.classList.remove("show-letter");
     document.body.classList.remove("hide-letter");
     ui.letter.textContent = "❤ letter";
-    start = performance.now();
+    startTime = performance.now();
     lastT = null;
     quoteFade = 1;
   }
@@ -499,13 +504,14 @@ async function init() {
   const loop = (now) => {
     const dt = Math.min(0.05, (now - prev) / 1000);
     prev = now;
+    if (!started) { requestAnimationFrame(loop); return; } // wait for splash dismiss
     if (mode === "intro") {
-      const t = (now - start) / 1000;
+      const t = (now - startTime) / 1000;
       if (t >= DURATION) enterExplore();
       else renderAt(t);
     }
     if (mode === "explore") {
-      const t = DURATION + (now - start) / 1000; // keeps the shader shimmer alive
+      const t = DURATION + (now - startTime) / 1000; // keeps the shader shimmer alive
       setUniforms(t, settledSnap);
       if (flying) {
         const k = 1 - Math.exp(-dt * 3.2);
