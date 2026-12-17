@@ -12,7 +12,7 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 // ---------------------------------------------------------------- audio
 const BASE = import.meta.env.BASE_URL;
 const bgm = new Audio(BASE + "bgm.mp3");
-bgm.loop = true;
+bgm.loop = false;
 bgm.volume = 0;
 
 let bgmStarted = false;
@@ -303,7 +303,7 @@ async function init() {
     camera.lookAt(lookAt);
 
     composer.render();
-    updateUI(t, snap, DURATION, { spot: spotInfo, quote: smooth(SPOT_END + 1.0, SPOT_END + 2.4, t) });
+    updateUI(t, snap, DURATION, { spot: spotInfo, quote: smooth(31.0, 32.5, t) });
   }
 
   window.renderAt = renderAt;
