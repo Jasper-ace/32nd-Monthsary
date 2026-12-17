@@ -303,7 +303,12 @@ async function init() {
     camera.lookAt(lookAt);
 
     composer.render();
-    updateUI(t, snap, DURATION, { spot: spotInfo, quote: smooth(31.0, 32.5, t) });
+    // trigger the fancy letter reveal at 31s (same effect as clicking ❤ letter)
+    if (t >= 31.0 && !document.body.classList.contains("show-letter") && !document.body.classList.contains("hide-letter")) {
+      document.body.classList.add("show-letter");
+      document.getElementById("letter").textContent = "✕ letter";
+    }
+    updateUI(t, snap, DURATION, { spot: spotInfo, quote: 0 });
   }
 
   window.renderAt = renderAt;
@@ -384,6 +389,8 @@ async function init() {
     document.body.classList.remove("show-letter");
     document.body.classList.remove("hide-letter");
     ui.letter.textContent = "❤ letter";
+    document.getElementById("quote").style.opacity = "0";
+    document.getElementById("quote").style.transform = "";
     startTime = performance.now();
     lastT = null;
     quoteFade = 1;
