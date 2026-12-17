@@ -290,6 +290,7 @@ async function init() {
     replay: document.getElementById("replay"),
     fs: document.getElementById("fs"),
     overview: document.getElementById("overview"),
+    letter: document.getElementById("letter"),
     explore: document.getElementById("explore"),
     q: document.getElementById("q"),
     results: document.getElementById("results"),
@@ -317,6 +318,8 @@ async function init() {
     flying = false;
     controls.enabled = false;
     document.body.classList.remove("exploring");
+    document.body.classList.remove("show-letter");
+    ui.letter.textContent = "❤ letter";
     start = performance.now();
     lastT = null;
     quoteFade = 1;
@@ -388,6 +391,11 @@ async function init() {
   ui.skip.addEventListener("click", enterExplore);
   ui.replay.addEventListener("click", replay);
   ui.overview.addEventListener("click", overview);
+  ui.letter.addEventListener("click", () => {
+    document.body.classList.toggle("show-letter");
+    const on = document.body.classList.contains("show-letter");
+    ui.letter.textContent = on ? "✕ letter" : "❤ letter";
+  });
   ui.fs.addEventListener("click", () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()));
   window.addEventListener("keydown", (e) => {
     if (e.target === ui.q) return;

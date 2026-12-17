@@ -287,8 +287,21 @@ body.render .explore { display: none !important; }
 }
 .controls button:hover { background: rgba(255, 79, 134, 0.18); border-color: rgba(255, 79, 134, 0.55); }
 #overview { display: none; }
+#letter { display: none; }
 body.exploring #skip { display: none; }
 body.exploring #overview { display: inline-block; }
+body.exploring #letter { display: inline-block; }
+
+/* love-letter toggle in explore mode */
+body.show-letter .quote {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+body.show-letter #letter {
+  background: rgba(255, 79, 134, 0.28);
+  border-color: rgba(255, 79, 134, 0.7);
+  color: #fff;
+}
 
 .explore { position: absolute; top: 22px; left: 26px; width: min(380px, calc(100% - 52px)); z-index: 6; opacity: 0; pointer-events: none; transition: opacity .6s; }
 body.exploring .explore { opacity: 1; pointer-events: auto; }
